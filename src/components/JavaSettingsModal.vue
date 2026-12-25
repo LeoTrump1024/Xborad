@@ -313,7 +313,7 @@ function onJarPicked(payload: { path: string; name: string; isDir: boolean }) {
               v-model:value="jvmOpts"
               type="textarea"
               :autosize="{ minRows: 2, maxRows: 4 }"
-              placeholder='-Xmx1024M -Xms256M -DMARSADMIN_CORS_ALLOWED_ORIGIN_PATTERNS="https://mars-cloud.cn,http://localhost:[*]"'
+              placeholder='-Xmx1024M -Xms256M -DAPP_CORS_ALLOWED_ORIGIN_PATTERNS="https://example.com,http://localhost:[*]"'
               @update:value="syncCmd"
             />
           </div>
@@ -354,7 +354,7 @@ function onJarPicked(payload: { path: string; name: string; isDir: boolean }) {
         </template>
         <template v-else-if="tab === 'domain'">
           <div class="add-bar">
-            <NInput v-model:value="newDomain" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" placeholder="每行一个域名，如 goofish.mars-coder.cn" />
+            <NInput v-model:value="newDomain" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" placeholder="每行一个域名，如 app.example.com" />
             <NButton type="primary" @click="addDomain">添加</NButton>
           </div>
           <div class="table">

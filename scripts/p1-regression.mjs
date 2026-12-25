@@ -25,7 +25,7 @@ const fields = 'id, user_name, nick_name, email, phone, sex, status, type, dept_
 const selectedFields = fields.split(', ')
 assert.equal(editableSelectTable(`SELECT ${fields}
 FROM sys_user
-WHERE (user_name = 'Mars' OR nick_name = 'Mars') AND deleted = 0
+WHERE (user_name = 'Alex' OR nick_name = 'Alex') AND deleted = 0
 LIMIT 200;`, selectedFields), 'sys_user')
 assert.equal(editableSelectTable('SELECT * FROM sys_user', selectedFields), 'sys_user')
 for (const sql of ['SELECT a AS id FROM t', 'SELECT * FROM a JOIN b ON a.id=b.id',
@@ -77,15 +77,15 @@ assert.deepEqual(JSON.parse(matched), [0, 2])
 const { rankAiTables, aiSchemaText } = load('utils/aiSchema')
 const catalog = [...Array.from({ length: 100 }, (_, i) => 'log_' + i), 'sys_user', 'cloud_account']
 const metadata = { sys_user: [{ name: 'user_name' }, { name: 'nick_name' }], cloud_account: [{ name: 'email' }] }
-const ranked = rankAiTables('帮我查询叫 mars 的', catalog, metadata, {}, '', ['id', 'user_name', 'nick_name'])
+const ranked = rankAiTables('帮我查询叫 alex 的', catalog, metadata, {}, '', ['id', 'user_name', 'nick_name'])
 assert.equal(ranked[0], 'sys_user')
 assert.match(aiSchemaText(ranked, metadata, {}), /user_name.*nick_name/)
-assert.equal(rankAiTables('帮我查询叫 mars 的', catalog, metadata, {}, 'cloud_account', [])[0], 'cloud_account')
+assert.equal(rankAiTables('帮我查询叫 alex 的', catalog, metadata, {}, 'cloud_account', [])[0], 'cloud_account')
 assert.equal(rankAiTables('查 @cloud_account', catalog, metadata, {}, 'sys_user', [])[0], 'cloud_account')
 assert.equal(aiSchemaText(['log_1'], metadata, {}).includes('user_name'), false)
 
 const { canAutoExecute, simpleReadQuery } = load('utils/aiExecution')
-const query = "SELECT * FROM user WHERE username = 'mars' LIMIT 200;"
+const query = "SELECT * FROM user WHERE username = 'alex' LIMIT 200;"
 const opts = { ai_confirm_query: false, ai_confirm_insert: true, ai_confirm_update: true, ai_confirm_delete: true }
 const monthly = "SELECT DATE_FORMAT(create_time, '%Y-%m') AS register_month, COUNT(*) AS total, SUM(CASE WHEN status = 0 THEN 1 ELSE 0 END) AS active FROM sys_user WHERE del_flag = '0' AND create_time >= DATE_SUB(NOW(), INTERVAL 3 MONTH) GROUP BY DATE_FORMAT(create_time, '%Y-%m') ORDER BY register_month DESC;"
 const writes = { insert: 'INSERT INTO t VALUES (1)', update: 'UPDATE t SET a=1', delete: 'DELETE FROM t WHERE id=1' }

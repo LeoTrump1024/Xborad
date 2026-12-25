@@ -482,7 +482,7 @@ onUnmounted(() => {
         <label>名称</label>
         <NInput v-model:value="form.name" placeholder="官网" />
         <label>地址</label>
-        <NInput v-model:value="form.url" placeholder="https://mars-coder.cn" />
+        <NInput v-model:value="form.url" placeholder="https://example.com" />
         <div class="grid">
           <div>
             <label>间隔（秒）</label>

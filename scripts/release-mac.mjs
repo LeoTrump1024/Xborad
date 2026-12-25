@@ -25,11 +25,9 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 
-const DEFAULT_SIGNING_IDENTITY =
-  process.env.APPLE_SIGNING_IDENTITY ||
-  'Developer ID Application: Chengdu Mars Network Technology Co., Ltd (4P9M55LZ6L)'
+const DEFAULT_SIGNING_IDENTITY = process.env.APPLE_SIGNING_IDENTITY?.trim()
 const DEFAULT_NOTARY_PROFILE = process.env.NOTARY_PROFILE || 'xboard-notary'
-const DEFAULT_TEAM_ID = process.env.APPLE_TEAM_ID || '4P9M55LZ6L'
+const DEFAULT_TEAM_ID = process.env.APPLE_TEAM_ID
 
 const ARCH_TARGETS = {
   arm64: {
@@ -103,7 +101,7 @@ function printHelp() {
   NOTARY_PROFILE          notarytool 钥匙串配置名（默认: xboard-notary）
   APPLE_ID                若未配置钥匙串 profile，可改用 APPLE_ID + APPLE_APP_PASSWORD + APPLE_TEAM_ID
   APPLE_APP_PASSWORD      Apple App 专用密码（不推荐写死，建议用 notarytool store-credentials）
-  APPLE_TEAM_ID           Apple Team ID（默认: 4P9M55LZ6L）
+  APPLE_TEAM_ID           Apple Team ID
 `)
 }
 
@@ -233,7 +231,7 @@ function resolveNotaryAuthArgs() {
       `请先在本机执行一次（凭证安全保存在 macOS 钥匙串中，不写入代码库）：\n` +
       `  xcrun notarytool store-credentials "${DEFAULT_NOTARY_PROFILE}" \\\n` +
       `    --apple-id "<你的 Apple ID>" \\\n` +
-      `    --team-id "${DEFAULT_TEAM_ID}" \\\n` +
+      `    --team-id "${DEFAULT_TEAM_ID || '<Team ID>'}" \\\n` +
       `    --password "<App 专用密码>"\n` +
       `或者在运行时提供 APPLE_ID / APPLE_APP_PASSWORD / APPLE_TEAM_ID 环境变量。`,
   )
@@ -245,6 +243,7 @@ function checkEnvironment(targets, opts) {
     fail('此脚本仅支持在 macOS 上运行')
   }
 
+  if (!DEFAULT_SIGNING_IDENTITY) fail('请通过 APPLE_SIGNING_IDENTITY 指定签名证书。')
   // 检查签名证书
   const ids = runCapture('security', ['find-identity', '-v', '-p', 'codesigning'])
   if (ids.status !== 0 || !ids.stdout.includes(DEFAULT_SIGNING_IDENTITY)) {

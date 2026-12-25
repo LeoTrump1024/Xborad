@@ -11,9 +11,9 @@ export function getTunnelPool(fallbackPool: mysql.Pool): mysql.Pool {
     tunnelPool = mysql.createPool({
       host,
       port: Number(process.env.XB_TUNNEL_DB_PORT || 3306),
-      user: (process.env.XB_TUNNEL_DB_USER || 'mars_tunnel').trim(),
+      user: (process.env.XB_TUNNEL_DB_USER || 'xboard_tunnel').trim(),
       password: process.env.XB_TUNNEL_DB_PASS ?? '',
-      database: (process.env.XB_TUNNEL_DB_NAME || 'mars_tunnel').trim(),
+      database: (process.env.XB_TUNNEL_DB_NAME || 'xboard_tunnel').trim(),
       waitForConnections: true,
       connectionLimit: 4,
       connectTimeout: 8000,

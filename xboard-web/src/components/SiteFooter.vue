@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { t } from '../locale'
+import licenseText from '../../../LICENSE?raw'
+import thirdPartyNotices from '../../../THIRD_PARTY_NOTICES.txt?raw'
 </script>
 
 <template>
@@ -21,15 +23,21 @@ import { t } from '../locale'
           <router-link to="/feedback">{{ t('提交反馈','Send feedback') }} →</router-link>
         </div>
         <div>
-          <h2>{{ t("联系我们", "Contact us") }}</h2>
-          <p>{{ t("程序员 Mars · 程序员 Ghost", "Mars and Ghost") }}</p>
-          <a href="mailto:wqexpore@163.com">wqexpore@163.com</a>
+          <h2>{{ t("数据存储", "Data storage") }}</h2>
           <p>{{ t("本地优先，连接配置默认保存在你的设备上。", "Connection settings stay on this device by default.") }}</p>
         </div>
       </div>
-      <p class="beian">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2022022007号-13</a>
-      </p>
+      <details>
+        <summary>© 2026 leoTrump · {{ t('保留所有权利', 'All rights reserved') }}</summary>
+        <pre>{{ licenseText }}</pre>
+        <pre>{{ thirdPartyNotices }}</pre>
+      </details>
     </div>
   </footer>
 </template>
+
+<style scoped>
+details { margin-top: 24px; font-size: 13px; }
+summary { cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+</style>

@@ -23,7 +23,7 @@ function load(entry, mocks = {}) {
     revision: 1,
     groups: [
       { name: 'QQ', type: 'qq', enabled: true, number: '123456' },
-      { name: 'WeChat', type: 'wechat', enabled: false, qr: '/wechat-group.jpg' },
+      { name: 'WeChat', type: 'wechat', enabled: false, qr: 'https://example.org/group.png' },
     ],
   }
   const config = validateCommunity(input)
@@ -33,6 +33,10 @@ function load(entry, mocks = {}) {
   const db = { query: async () => [[{ content: JSON.stringify(config), revision: 1 }]] }
   assert.deepEqual((await readCommunity(db, 'public')).groups, [config.groups[0]])
   assert.equal((await readCommunity(db, 'admin')).groups.length, 2)
+  const old = { query: async () => [[{ content: JSON.stringify({ ...config, groups: [
+    { ...config.groups[1], enabled: true, qr: '/wechat-group.jpg' }, config.groups[0],
+  ] }), revision: 2 }]] }
+  assert.deepEqual((await readCommunity(old, 'public')).groups, [config.groups[0]])
   assert.deepEqual(await readCommunity(db, 'repos'), { github: config.github, gitee: config.gitee })
   await assert.rejects(saveCommunity({ query: async () => [{ affectedRows: 0 }] }, input), { status: 409 })
 }

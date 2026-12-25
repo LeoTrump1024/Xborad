@@ -11,7 +11,7 @@ const router = createRouter({
   },
   routes: [
     { path: '/', name: 'home', component: HomePage },
-    { path: '/:section(community|sponsors)', name: 'community', component: () => import('./pages/CommunityPage.vue') },
+    { path: '/community', name: 'community', component: () => import('./pages/CommunityPage.vue') },
     { path: '/contributors', name: 'contributors', component: () => import('./pages/ContributorsPage.vue') },
     { path: '/feedback', name: 'feedback', component: () => import('./pages/FeedbackPage.vue') },
     { path: '/pricing', name: 'pricing', component: () => import('./pages/PricingPage.vue') },

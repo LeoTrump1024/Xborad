@@ -2,23 +2,13 @@
 
 **A desktop workspace for database development, server operations, and API testing on Windows and macOS.**
 
-[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE) [![License: MIT + NO CLAUDE](https://img.shields.io/badge/NO%20CLAUDE-excluded-red.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-2.3.2-informational.svg)](https://xboard.com.cn/changelog) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](https://xboard.com.cn/#download) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
+[![Version](https://img.shields.io/badge/version-2.3.2-informational.svg)](https://github.com/LeoTrump1024/Xborad) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/LeoTrump1024/Xborad) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
 
 **English** | [简体中文](./README.zh-CN.md)
 
 Current version: `2.3.2`
 
-[Website](https://xboard.com.cn/) · [Preview](#preview) · [Download Xboard](https://xboard.com.cn/#download) · [User guide](https://xboard.com.cn/docs) · [Release history](https://xboard.com.cn/changelog) · [Build from source](#build-from-source) · [License](#license)
-
-### Featured sponsors
-
-| [![Mars Cloud](./docs/images/sponsors/mars-cloud-preview.jpg)](https://mars-cloud.cn/)<br>[Mars Cloud](https://mars-cloud.cn/) | [![MaDao Chenggong](./docs/images/sponsors/sms-preview.jpg)](https://sms.mars-coder.cn/)<br>[MaDao Chenggong](https://sms.mars-coder.cn/) | [![AI Shop](./docs/images/sponsors/ai-shop-preview.jpg)](https://aishopx.cn)<br>[AI Shop](https://aishopx.cn) |
-| :---: | :---: | :---: |
-| Cloud servers and application deployment | SMS and email verification services | AI tools such as Codex, GPT, and Cursor |
-
-We thank these sponsors and our [other partners](#partners-and-links) for supporting Xboard.
-
----
+[Preview](#preview) · [Build from source](#build-from-source) · [License](#license)
 
 Xboard keeps your database connections, remote terminals, and HTTP requests in one window. When an API returns stale data, you can replay the request, inspect the cached value in Redis, compare it with the database row, and check the server logs over SSH.
 
@@ -239,7 +229,6 @@ After a successful deployment script, Xboard makes up to five health checks. An 
 
 ## Release notes
 
-See the [changelog](https://xboard.com.cn/changelog) for recent releases and [previous downloads](https://xboard.com.cn/releases) for older installers.
 
 <details>
 <summary>Version 2.0.0 · November 30, 2026</summary>
@@ -252,28 +241,6 @@ See the [changelog](https://xboard.com.cn/changelog) for recent releases and [pr
 
 </details>
 
-## Partners and links
-
-| Image | Project | Services and resources |
-| :---: | --- | --- |
-| [![Mars AI shop](./docs/images/sponsors/mars-ai-preview.jpg)](https://wzyp.cn/shop/mars666) | [Mars AI shop](https://wzyp.cn/shop/mars666) | Purchase channels for Codex, GPT, and Cursor |
-| [![Mars Knowledge Planet](./docs/images/sponsors/planet-preview.jpg)](https://planet.mars-coder.cn/) | [Mars Knowledge Planet](https://planet.mars-coder.cn/) | Member technical sharing and AI resources |
-| [![Taotao Shop](./docs/images/sponsors/taotao-preview.jpg)](https://taotaoshop.cn/) | [Taotao Shop](https://taotaoshop.cn/) | AI services and digital goods |
-| [![PGHub Forum](./docs/images/sponsors/pghub-preview.jpg)](https://pghub.cc) | [PGHub Forum](https://pghub.cc) | Developer community |
-| [![xtunnel](./docs/images/sponsors/xtunnel-preview.jpg)](https://xtunnel.pghub.site/) | [xtunnel](https://xtunnel.pghub.site/) | Intranet penetration and local service access |
-| [![Goofish Butler](./docs/images/sponsors/goofish-preview.jpg)](https://goofish.plus/) | [Goofish Butler](https://goofish.plus/) | Automatic delivery and AI replies for Goofish shops |
-| [![Starimg](./docs/images/sponsors/starimg-preview.jpg)](https://www.starimg.vip/) | [Starimg](https://www.starimg.vip/) | Batch image upload, external links, and CDN acceleration |
-| [![MarsAdmin](./docs/images/sponsors/marsadmin-preview.jpg)](https://marsadmin.cn/) | [MarsAdmin](https://marsadmin.cn/) | Enterprise admin framework · [Documentation](https://marsadmin.cn/docs) |
-| [![Spider Tools](./docs/images/spider-tools.svg)](https://spidertools.cn/#/curl2Request) | [Spider Tools](https://spidertools.cn/#/curl2Request) | cURL request conversion and data collection tools |
-
 ## License
 
-Xboard is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)**.
-
-- SPDX identifier: `LicenseRef-MITNC-1.0`
-- Full license text: [LICENSE](LICENSE)
-- Copyright: © 2026 Xboard
-
-The license grants MIT-style rights to use, copy, modify, merge, publish, distribute, sublicense, and sell the Work to everyone except **Excluded Parties** (Anthropic, PBC and its affiliates). Section 2 defines Excluded Parties, reserves all rights against them, and includes an express opt-out from text and data mining. Any license or sublicense granted to an Excluded Party is void. The Work is provided "AS IS" without warranties of any kind.
-
-MITNC-1.0 is not the standard MIT License; the full text in [LICENSE](LICENSE) governs.
+© 2026 leoTrump. All rights reserved. This notice covers the entire project. Each rights holder retains their respective rights. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.txt) for the applicable terms.

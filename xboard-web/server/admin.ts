@@ -478,32 +478,6 @@ async function ensureSchema() {
       } catch {
         /* ignore if already widened */
       }
-      const [[adCount]] = await pool.query<mysql.RowDataPacket[]>(`SELECT COUNT(*) AS n FROM xb_ads`)
-      if (!Number(adCount.n)) {
-        await pool.query(
-          `INSERT INTO xb_ads (title, slot, content, link, image, status) VALUES
-           (?, ?, ?, ?, ?, 'active'),
-           (?, ?, ?, ?, ?, 'active'),
-           (?, ?, ?, ?, ?, 'active')`,
-          [
-            '境外轻量服务器',
-            '客户端侧栏',
-            '2核4G · 30M带宽 · ¥199/年起',
-            '',
-            'https://img.alicdn.com/imgextra/i4/O1CN01dHfl4eWAWjE3FPXQ_!!2663254950-49-fleamarket.webp',
-            '专业版按年 99',
-            '首页横幅',
-            '数据库、Redis、SSH 与 AI，一个软件就够了。',
-            '/pricing',
-            '',
-            '下载客户端',
-            '下载区',
-            'macOS Apple 芯片已提供安装包。',
-            '/#download',
-            '',
-          ],
-        )
-      }
       await pool.query(`CREATE TABLE IF NOT EXISTS xb_visits (
         id BIGINT PRIMARY KEY AUTO_INCREMENT,
         path VARCHAR(180) NOT NULL,
@@ -593,7 +567,7 @@ async function ensureSchema() {
           await pool.query(
             `INSERT INTO xb_users (username, password_hash, salt, nickname, email, role, status)
              VALUES (?, ?, ?, ?, ?, 'admin', 'active')`,
-            ['admin', hashPassword(salt, initPass), salt, '管理员', 'hello@xboard.app'],
+            ['admin', hashPassword(salt, initPass), salt, '管理员', (process.env.XB_ADMIN_EMAIL || '').trim()],
           )
         }
       }

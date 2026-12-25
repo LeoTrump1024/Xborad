@@ -167,7 +167,7 @@ function onPickB64File(ev: Event) {
 }
 
 // ── 转换器 4: URL 编解码 ──
-const urlRaw = ref('https://xboard.com.cn/search?q=你好世界&tag=dev')
+const urlRaw = ref('https://example.com/search?q=你好世界&tag=dev')
 const urlEnc = ref('')
 function doUrlEncode() { urlEnc.value = encodeURIComponent(urlRaw.value) }
 function doUrlDecode() {
@@ -222,7 +222,7 @@ const jwtDecoded = computed(() => {
 })
 
 // ── Web 2: URL 解析器 ──
-const parseUrlInput = ref('https://xboard.com.cn:443/api/cloud/plans?tier=pro&lang=zh-CN#pricing')
+const parseUrlInput = ref('https://example.com:443/api/cloud/plans?tier=pro&lang=zh-CN#pricing')
 const parsedUrl = computed(() => {
   try {
     const u = new URL(parseUrlInput.value.trim())

@@ -68,7 +68,7 @@ const faqs = computed(() => [
   },
   {
     q: t('遇到问题如何反馈？', 'How do I report a problem?'),
-    a: t('点击页脚的「问题反馈」即可提交。请附上客户端版本、操作系统和复现步骤，并注意隐藏密码等敏感信息。当前版本由 Mars 与 Ghost 维护。', 'Use Feedback in the footer. Include your OS, version and steps to reproduce, and remove any sensitive information.'),
+    a: t('点击页脚的「问题反馈」即可提交。请附上客户端版本、操作系统和复现步骤，并注意隐藏密码等敏感信息。', 'Use Feedback in the footer. Include your OS, version and steps to reproduce, and remove any sensitive information.'),
   },
 ])
 
@@ -195,8 +195,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
                   <tr><th>id</th><th>name</th><th>created_at</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>1024</td><td>Mars</td><td>2026-11-01</td></tr>
-                  <tr><td>2048</td><td>Ghost</td><td>2026-11-12</td></tr>
+                  <tr><td>1024</td><td>Alex</td><td>2026-11-01</td></tr>
+                  <tr><td>2048</td><td>Sam</td><td>2026-11-12</td></tr>
                   <tr><td>4096</td><td>Ada</td><td>2026-11-18</td></tr>
                 </tbody>
               </table>
@@ -233,7 +233,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
               <table class="table">
                 <thead><tr><th>field</th><th>value</th></tr></thead>
                 <tbody>
-                  <tr><td>user</td><td>Mars</td></tr>
+                  <tr><td>user</td><td>Alex</td></tr>
                   <tr><td>role</td><td>admin</td></tr>
                   <tr><td>ip</td><td>10.0.0.12</td></tr>
                 </tbody>

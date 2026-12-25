@@ -606,16 +606,16 @@ mod tests {
     #[test]
     fn github_and_gitee_urls_match() {
         assert_eq!(
-            repo_key("https://github.com/huaotem-bot/demo.git"),
-            "github.com/huaotem-bot/demo"
+            repo_key("https://github.com/example/demo.git"),
+            "github.com/example/demo"
         );
         assert_eq!(
-            repo_key("git@gitee.com:ghostmice/mars-deploy.git"),
-            "gitee.com/ghostmice/mars-deploy"
+            repo_key("git@gitee.com:example/demo-deploy.git"),
+            "gitee.com/example/demo-deploy"
         );
         assert_eq!(
-            repo_key("https://gitee.com/ghostmice/mars-deploy"),
-            repo_key("https://gitee.com/ghostmice/mars-deploy.git")
+            repo_key("https://gitee.com/example/demo-deploy"),
+            repo_key("https://gitee.com/example/demo-deploy.git")
         );
     }
 }

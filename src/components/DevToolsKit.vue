@@ -100,7 +100,7 @@ const filteredRegexCheats = computed(() => {
 // ── 4. 正则测试 ──
 const regexPattern = ref('([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})')
 const regexFlags = ref('g')
-const regexText = ref('联系我们：admin@xboard.com.cn 或 support@example.org 获取帮助。')
+const regexText = ref('联系我们：admin@example.com 或 support@example.org 获取帮助。')
 const regexReplace = ref('[$1 at $2]')
 const regexResult = computed(() => {
   if (!regexPattern.value) return { error: '', matches: [] as Array<{ full: string; index: number; groups: string[] }>, replaced: regexText.value }
@@ -122,7 +122,7 @@ const regexResult = computed(() => {
 })
 
 // ── 5. URL 请求计时分析 ──
-const timingUrl = ref('https://xboard.com.cn')
+const timingUrl = ref('https://example.com')
 const timingLoading = ref(false)
 const timingResult = ref<{ status: number; totalMs: number; size: number; headers: Array<[string, string]>; error?: string } | null>(null)
 async function runTiming() {

@@ -19,13 +19,6 @@ defineProps<{
       </div>
       <span class="brand-name">Xboard</span>
     </div>
-    <div class="about-block">
-      <p class="about-title">{{ '\u5173\u4E8E\u6211\u4EEC' }}</p>
-      <div class="about-members">
-        <span class="member">{{ '\u7A0B\u5E8F\u5458 Mars' }}</span>
-        <span class="member">{{ '\u7A0B\u5E8F\u5458 Ghost' }}</span>
-      </div>
-    </div>
     <div v-if="hint || subHint" class="hint-block">
       <p v-if="hint" class="page-hint">{{ hint }}</p>
       <p v-if="subHint" class="page-sub-hint">{{ subHint }}</p>
@@ -80,32 +73,6 @@ defineProps<{
   font-weight: 700;
   letter-spacing: -0.5px;
   color: var(--n-text-color, #111111);
-}
-
-.about-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.about-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--n-text-color-3, #9ca3af);
-  letter-spacing: 0.08em;
-}
-
-.about-members {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.member {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--n-text-color, #374151);
 }
 
 .hint-block {

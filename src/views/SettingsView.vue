@@ -34,8 +34,8 @@ import { ACCENT_PRESETS } from '@/constants/accents'
 import { useAppUpdateStore } from '@/stores/appUpdate'
 import { useSettingsStore } from '@/stores/settings'
 import { startOnboardingTour } from '@/utils/onboardingTour'
-import marsAvatar from '@/assets/avatars/mars.jpg'
-import ghostAvatar from '@/assets/avatars/ghost.jpg'
+import licenseText from '../../LICENSE?raw'
+import thirdPartyNotices from '../../THIRD_PARTY_NOTICES.txt?raw'
 
 type SectionId = 'appearance' | 'tray' | 'database' | 'ai' | 'update' | 'about'
 
@@ -60,7 +60,7 @@ const navItems: NavItem[] = [
   { id: 'database', label: '数据库', keywords: '数据库 表注释 注释 搜索 表名 字段类型 列类型 查询结果 sql 编辑器 字号 字体 行号 自动换行 代码提示 自动补全 当前行高亮 格式化 缩进 空格 关键字大小写 ai sql 二次确认 redis 自动执行 redis 只读命令 自动执行 二次确认 查询 新增 插入 修改 更新 删除 增删改查 select insert update delete 自然语言 修正 智能体 redis sql 卡片' },
   { id: 'ai', label: 'AI 助手', keywords: 'ai 助手 服务商 deepseek openai 通义千问 自定义 base url 模型 api key' },
   { id: 'update', label: '更新管理', keywords: '更新 版本 版本号 检查更新 升级 新版本' },
-  { id: 'about', label: '关于我们', keywords: '关于 我们 作者 mars ghost 开源 技术 版权 xboard' },
+  { id: 'about', label: '关于 Xboard', keywords: '关于 版本 软件 许可 技术 xboard' },
 ]
 
 const activeSection = ref<SectionId>('appearance')
@@ -198,45 +198,6 @@ async function testAiConnection() {
     testingAi.value = false
   }
 }
-
-const authors = [
-  {
-    id: 'mars',
-    name: '程序员 Mars',
-    role: '项目创始人 · 架构操盘手',
-    avatarUrl: marsAvatar,
-    skills: [
-      '从 0 到 1 开发 Xboard：广受大家的一致好评，用过的都说好',
-      '把 MySQL / Redis / SSH 这些脏活做成可复用的本地服务中台，而不是一堆脚本拼盘',
-      '对性能、稳定性和长期可维护性极度偏执，功能能落地才进主线',
-    ],
-    experience: [
-      '火星编程导航，火星云创始人，MarsAdmin开源作者，抖音技术博主',
-      '8 年全栈实战，服务端、桌面端、企业级项目都亲手扛过上线',
-      '把 AI 编程压进工程工具链，让本地环境管理从「折腾半天」变成「一键开干」',
-    ],
-    experienceTitle: '个人创业经历',
-    tags: ['8年全栈', '产品型技术人', '创业者', 'AI 工程化'],
-  },
-  {
-    id: 'ghost',
-    name: '程序员 Ghost',
-    role: '核心合伙人 · 全栈落地与体验操盘',
-    avatarUrl: ghostAvatar,
-    skills: [
-      '跨端全栈一把梭：界面交互、状态架构、Rust Command 联调都能自己闭环',
-      '擅长把复杂工作区做成「专业但不劝退」——树、编辑器、终端都得顺手',
-      '组件化、工程规范和细节打磨同步推进，代码能跑，界面也经得起看',
-    ],
-    experience: [
-      '操盘 Xboard 全量工作区：SQL 编辑、Redis 洞察、SSH 终端一体成型',
-      '把库表树、查询历史、导入导出这些高频路径打到开箱即用',
-      '5 年全栈 + 微服务实战，能在桌面端把「好用」做成默认选项，而不是售后补丁',
-    ],
-    experienceTitle: '工作职责',
-    tags: ['5年全栈', '体验架构', '工程落地', '跨端交付'],
-  },
-]
 
 const techTags = ['Rust', 'Tauri 2', 'Vue 3', 'Naive UI', 'MySQL', 'Redis', 'SSH', 'SQLite']
 
@@ -703,9 +664,9 @@ function selectSection(id: SectionId) {
             <p class="st-hint">点击「检查更新」将检测最新桌面端发布版本并支持一键下载安装。</p>
           </section>
 
-          <!-- 关于我们 -->
+          <!-- 关于 Xboard -->
           <section v-if="matchesSection('about')" class="st-section">
-            <h2 v-if="isSearching" class="st-section-heading">关于我们</h2>
+            <h2 v-if="isSearching" class="st-section-heading">关于 Xboard</h2>
 
             <div class="st-hero">
               <div class="st-hero-logo">
@@ -713,46 +674,10 @@ function selectSection(id: SectionId) {
               </div>
               <div class="st-hero-body">
                 <div class="st-hero-title">Xboard</div>
-                <div class="st-hero-tagline">新一代开发运维一体化管理面板工具</div>
+                <div class="st-hero-tagline">版本 v{{ appInfo?.version ?? appUpdate.current }}</div>
                 <p class="st-hero-desc">
-                  面向开发者的一站式桌面工具，集成 MySQL / Redis / PostgreSQL / MongoDB / SQLite 管理、SSH 终端、内网穿透与本地服务治理，让开发环境更简洁可控。
+                  在一个工作台中管理数据库、连接远程服务器、调试接口和运行本地服务。
                 </p>
-              </div>
-            </div>
-
-            <div class="st-divider" />
-
-            <div class="st-field-block">
-              <div class="st-field-label">开源作者</div>
-              <div class="st-author-list">
-                <div v-for="author in authors" :key="author.id" class="st-author-card">
-                  <div class="st-author-head">
-                    <img class="st-author-avatar" :src="author.avatarUrl" :alt="author.name" draggable="false" />
-                    <div>
-                      <div class="st-author-name">{{ author.name }}</div>
-                      <div class="st-author-role">{{ author.role }}</div>
-                    </div>
-                  </div>
-                  <div class="st-author-body">
-                    <div class="st-author-col">
-                      <p class="st-col-title">个人擅长技能</p>
-                      <ul>
-                        <li v-for="item in author.skills" :key="item">{{ item }}</li>
-                      </ul>
-                    </div>
-                    <div class="st-author-col">
-                      <p class="st-col-title">{{ author.experienceTitle }}</p>
-                      <ul>
-                        <li v-for="item in author.experience" :key="item">{{ item }}</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="st-author-tags">
-                    <NTag v-for="tag in author.tags" :key="tag" size="small" round :bordered="false" class="st-skill-tag">
-                      {{ tag }}
-                    </NTag>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -765,13 +690,16 @@ function selectSection(id: SectionId) {
                   {{ tag }}
                 </NTag>
               </div>
-              <p class="st-hint">团队长期聚焦桌面工具与本地服务治理，持续打磨 Xboard 的核心体验，欢迎反馈与共建。</p>
             </div>
 
-            <div class="st-copyright">
-              <span>© 2025–{{ new Date().getFullYear() }} Xboard · Mars &amp; Ghost. All Rights Reserved.</span>
-              <span class="st-copyright-note">本软件及其界面设计与源代码受著作权法保护，未经授权禁止反编译、修改或用于商业二次分发。</span>
-            </div>
+            <details class="st-license">
+              <summary>© 2026 leoTrump · 保留所有权利</summary>
+              <pre>{{ licenseText }}</pre>
+            </details>
+            <details class="st-license">
+              <summary>第三方许可声明</summary>
+              <pre>{{ thirdPartyNotices }}</pre>
+            </details>
           </section>
         </div>
       </main>
@@ -1302,7 +1230,7 @@ function selectSection(id: SectionId) {
   margin-top: 2px;
 }
 
-/* 关于我们 */
+/* 关于 Xboard */
 .st-hero {
   display: flex;
   align-items: flex-start;
@@ -1344,95 +1272,22 @@ function selectSection(id: SectionId) {
   color: var(--xb-text-muted);
 }
 
-.st-author-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.st-author-card {
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--xb-border);
-  background: var(--xb-surface);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.st-author-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.st-author-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--xb-border);
-}
-
-.st-author-name {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--xb-text);
-}
-
-.st-author-role {
-  font-size: 12px;
-  color: var(--xb-text-muted);
-  margin-top: 2px;
-}
-
-.st-author-body {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.st-author-col {
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--xb-surface-inset);
-}
-
-.st-col-title {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--xb-text);
-}
-
-.st-author-col ul {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--xb-text-secondary);
-}
-
-.st-author-tags,
 .st-tech-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.st-copyright {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--xb-border-soft);
-  font-size: 12px;
+.st-license summary {
+  cursor: pointer;
   color: var(--xb-text-muted);
 }
 
-.st-copyright-note {
-  font-size: 11.5px;
-  opacity: 0.85;
+.st-license pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 @media (max-width: 780px) {
@@ -1462,8 +1317,7 @@ function selectSection(id: SectionId) {
   }
 
   .st-choice-grid,
-  .st-form-grid,
-  .st-author-body {
+  .st-form-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -12,7 +12,7 @@ watch(() => route.fullPath, () => open.value = false)
 const links = computed(() => [
   ['/#features', t('产品','Features')], ['/docs', t('文档','Docs')],
   ['/changelog', t('更新日志','Changelog')], ['/releases', t('历史版本','Releases')],
-  ['/community', t('交流群','Community')], ['/sponsors', t('赞助商','Sponsors')],
+  ['/community', t('交流群','Community')],
   ['/contributors', t('贡献者','Contributors')], ['/feedback', t('反馈','Feedback')],
 ])
 const stars = computed(() => githubStars.value == null ? '' : new Intl.NumberFormat('en', { notation: 'compact' }).format(githubStars.value))

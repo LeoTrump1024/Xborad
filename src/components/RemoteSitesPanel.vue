@@ -680,7 +680,7 @@ function envTitle() {
             v-model:value="form.jvmOpts"
             type="textarea"
             :autosize="{ minRows: 2, maxRows: 4 }"
-            placeholder='-Xmx1024M -Xms256M -DMARSADMIN_CORS_ALLOWED_ORIGIN_PATTERNS="https://mars-cloud.cn,http://localhost:[*]"'
+            placeholder='-Xmx1024M -Xms256M -DAPP_CORS_ALLOWED_ORIGIN_PATTERNS="https://example.com,http://localhost:[*]"'
             @update:value="syncJavaCmd"
           />
         </div>

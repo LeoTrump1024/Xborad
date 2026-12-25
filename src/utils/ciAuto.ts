@@ -104,7 +104,7 @@ async function deployArtifact(job: CiJob, artifact: string) {
   if (!sid) throw new Error('请先在左侧连上这台服务器，再自动部署')
   const path = job.remotePath.trim().replace(/\/+$/, '')
   if (!path || path === '/www' || path === '/www/wwwroot') {
-    throw new Error('请选到 /www/wwwroot 下面的具体目录，例如 /www/wwwroot/mars-cloud.cn/admin')
+    throw new Error('请选到 /www/wwwroot 下面的具体目录，例如 /www/wwwroot/example.com/admin')
   }
   const folder = artifact.split(/[/\\]/).filter(Boolean).pop() || ''
   appendLog(job.id, `[Deploy] 上传到 ${path}`)

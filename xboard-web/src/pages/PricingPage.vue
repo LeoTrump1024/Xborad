@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: '如何申请开票？',
-    a: '将订单号、激活码邮箱和公司税号发送到 hello@xboard.app，我们会协助开具发票。',
+    a: '请通过问题反馈联系管理员，确认开票流程。',
   },
 ]
 
@@ -453,7 +453,7 @@ function priceText(plan: AdminPlan) {
       <p class="pricing-kicker">FOR YOUR TEAM</p>
       <h2>需要企业内部部署？</h2>
       <p>围绕网络环境、数据管理和团队使用需求，沟通适合你的部署方案。</p>
-      <a href="mailto:hello@xboard.app">了解私有化部署</a>
+      <router-link to="/feedback">咨询私有化部署</router-link>
     </section>
 
     <section class="pricing-faq">

@@ -271,7 +271,7 @@ sudo systemctl restart xboard-web
 
 管理员登录后打开 `/admin/community`，填写 GitHub 和码云的 HTTPS 仓库地址，例如 `https://github.com/组织名/仓库名`。官网通过 GitHub 公开接口加载 Star 数和贡献者，接口不可用时仍能打开仓库。
 
-在同一页添加 QQ 群或微信群，可填写中英文群名、QQ 群号、HTTPS 邀请链接或二维码。上传的 PNG、JPEG、WebP 图片每张最多 512 KB，随配置存入 MySQL 的 `xb_community` 表。调整顺序或隐藏群后保存，刷新官网 `/community` 即可查看。首次初始化使用现有的 `/wechat-group.jpg`，微信群二维码过期后请及时更换。
+在同一页添加 QQ 群或微信群，可填写中英文群名、QQ 群号、HTTPS 邀请链接或二维码。上传的 PNG、JPEG、WebP 图片每张最多 512 KB，随配置存入 MySQL 的 `xb_community` 表。调整顺序或隐藏群后保存，刷新官网 `/community` 即可查看。首次初始化时群列表为空，旧版内置的微信群二维码不再展示。
 
 ## 贡献者证书与反馈
 
@@ -284,6 +284,10 @@ sudo systemctl restart xboard-web
 
 官网 `/feedback` 提交的问题可在 `/admin/feedback` 管理。
 
+## 独立隧道数据库
+
+仅在设置 `XB_TUNNEL_DB_HOST` 时使用。默认用户名和库名为 `xboard_tunnel`。已有部署请显式设置 `XB_TUNNEL_DB_USER` 和 `XB_TUNNEL_DB_NAME` 以沿用原有数据库。
+
 ## 许可证
 
-Xboard 采用 **MIT + NO CLAUDE License (MITNC-1.0)** 发布。完整文本见 [LICENSE](../LICENSE)，SPDX 标识符为 `LicenseRef-MITNC-1.0`。
+© 2026 leoTrump。保留所有权利。本声明覆盖项目全部代码，各权利人保留各自权利，详见 [LICENSE](../LICENSE)。原有代码适用[第三方许可声明](../THIRD_PARTY_NOTICES.txt)中的条款。

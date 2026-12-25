@@ -2,7 +2,7 @@ import type { Pool, RowDataPacket, ResultSetHeader } from 'mysql2/promise'
 
 const defaults = {
   github: '', gitee: '',
-  groups: [{ type: 'wechat', name: 'Xboard 微信交流群', nameEn: 'Xboard WeChat', number: '', qr: '/wechat-group.jpg', link: '', enabled: true }],
+  groups: [] as ReturnType<typeof validateCommunity>['groups'],
 }
 export async function ensureCommunity(pool: Pool) {
   await pool.query(`CREATE TABLE IF NOT EXISTS xb_community (
@@ -43,7 +43,7 @@ export function validateCommunity(body: Record<string, unknown>) {
     const number = field(g.number, 16)
     const invite = link(g.link)
     const qr = field(g.qr, 720000)
-    if (qr && qr !== '/wechat-group.jpg' && !/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/]+=*$/.test(qr)) link(qr)
+    if (qr && !/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/]+=*$/.test(qr)) link(qr)
     if (number && !/^\d{5,16}$/.test(number)) invalid('QQ群号应为 5 至 16 位数字')
     if (!name || !(qr || invite || (g.type === 'qq' && number))) invalid('请填写群名及至少一种加群方式')
     return { type: g.type, name, nameEn: field(g.nameEn), enabled: g.enabled, number: g.type === 'qq' ? number : '', link: invite, qr }
@@ -63,6 +63,8 @@ export async function saveCommunity(pool: Pool, body: Record<string, unknown>) {
 export async function readCommunity(pool: Pool, view: 'admin' | 'public' | 'repos') {
   const [rows] = await pool.query<RowDataPacket[]>('SELECT revision,content FROM xb_community WHERE id=1')
   const config: typeof defaults = JSON.parse(rows[0].content)
+  // Older installations may still contain the bundled QR code in their saved defaults.
+  config.groups = config.groups.filter(g => g.qr !== '/wechat-group.jpg')
   if (view === 'repos') return { github: config.github, gitee: config.gitee }
   if (view === 'admin') return { ...config, revision: rows[0].revision }
   return { ...config, groups: config.groups.filter(g => g.enabled) }
