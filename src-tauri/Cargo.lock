@@ -7759,7 +7759,7 @@ dependencies = [
 
 [[package]]
 name = "x-board"
-version = "2.3.2"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "bytes",

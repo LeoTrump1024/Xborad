@@ -2,11 +2,11 @@
 
 **A desktop workspace for database development, server operations, and API testing on Windows and macOS.**
 
-[![Version](https://img.shields.io/badge/version-2.3.2-informational.svg)](https://github.com/LeoTrump1024/Xborad) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/LeoTrump1024/Xborad) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
+[![Version](https://img.shields.io/badge/version-1.0.1-informational.svg)](https://github.com/LeoTrump1024/Xborad) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](https://github.com/LeoTrump1024/Xborad) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
 
 **English** | [简体中文](./README.zh-CN.md)
 
-Current version: `2.3.2`
+Current version: `1.0.1`
 
 [Preview](#preview) · [Build from source](#build-from-source) · [License](#license)
 

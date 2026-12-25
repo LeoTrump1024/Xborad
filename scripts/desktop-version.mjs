@@ -23,6 +23,9 @@ export function syncVersion(root, version, dry = false) {
       if (!pattern.test(updated)) throw new Error(`找不到 ${file} 的版本字段`)
       updated = updated.replace(pattern, (field, prefix) => prefix + version + field.at(-1))
     }
+    if (file.endsWith('.md')) {
+      updated = updated.replace(/(badge\/version-)\d+\.\d+\.\d+(?=-informational\.svg)/, (_, prefix) => prefix + version)
+    }
     if (file.endsWith('.json')) JSON.parse(updated)
     if (updated !== original) changes.push({ path, file, original, updated })
   }

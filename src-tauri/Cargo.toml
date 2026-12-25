@@ -1,6 +1,6 @@
 [package]
 name = "x-board"
-version = "2.3.2"
+version = "1.0.1"
 description = "x-board 管理面板"
 authors = ["x-board"]
 edition = "2021"

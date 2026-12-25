@@ -1,3 +1,4 @@
+import { version as appVersion } from '../../package.json'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { listen, type UnlistenFn } from '@tauri-apps/api/event'
@@ -54,7 +55,7 @@ function skipped(version: string) {
 }
 
 export const useAppUpdateStore = defineStore('appUpdate', () => {
-  const current = ref('1.4.0')
+  const current = ref(appVersion)
   const latest = ref<CloudRelease | null>(null)
   const show = ref(false)
   const checking = ref(false)
@@ -94,13 +95,7 @@ export const useAppUpdateStore = defineStore('appUpdate', () => {
     error.value = ''
     try {
       const info = await api.getAppInfo()
-      // 线上打包
-      current.value = info.version || '1.4.0'
-
-      // 测试本地更新
-//      current.value = current.value = import.meta.env.DEV
-//        ? '2.1.0'
-//        : info.version || '1.4.0'
+      current.value = info.version || appVersion
       const remote = await api.cloudLatestRelease(platformOf(info), channelOf(info))
       latest.value = remote
       if (!remote?.version || !isNewer(remote.version, current.value)) {
