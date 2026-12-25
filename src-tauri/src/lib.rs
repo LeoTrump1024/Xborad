@@ -103,6 +103,7 @@ pub fn run() {
             database::commands::list_tables,
             database::commands::list_schema_objects,
             database::commands::list_columns,
+            database::commands::validate_mysql_sql,
             database::commands::execute_sql,
             database::commands::cancel_sql,
             database::commands::rebuild_sqlite_table,

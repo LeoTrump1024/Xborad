@@ -6,7 +6,7 @@ import type { AiQueryTable } from '@/utils/aiConversations'
 import type { AiRunMode } from '@/utils/aiSkills'
 
 export interface AiPageBinding {
-  prepareContext?: (question: string) => Promise<string>
+  prepareContext?: (question: string) => Promise<import('@/utils/nlSchema').PreparedContext>
   context: string
   connected: boolean
   requireSession?: boolean

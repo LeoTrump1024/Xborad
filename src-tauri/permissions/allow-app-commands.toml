@@ -11,6 +11,7 @@ commands.allow = [
   "list_schema_objects",
   "get_object_ddl",
   "list_columns",
+  "validate_mysql_sql",
   "execute_sql",
   "cancel_sql",
   "rebuild_sqlite_table",

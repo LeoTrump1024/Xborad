@@ -502,6 +502,10 @@ export function listColumns(cfg: MysqlConfig, table: string): Promise<ColumnInfo
   return invoke('list_columns', { cfg, table })
 }
 
+export function validateMysqlSql(cfg: MysqlConfig, sql: string): Promise<void> {
+  return invoke('validate_mysql_sql', { cfg, sql })
+}
+
 export function executeSql(cfg: MysqlConfig, sql: string, signal?: AbortSignal): Promise<QueryResult> {
   if (signal?.aborted) return Promise.reject(new Error('查询已取消'))
   const taskId = crypto.randomUUID()
@@ -2004,6 +2008,7 @@ export const api = {
   listSchemaObjects,
   getObjectDdl,
   listColumns,
+  validateMysqlSql,
   executeSql,
   saveTableEdits,
   executeSqlScript,

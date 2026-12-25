@@ -92,6 +92,23 @@ pub async fn list_columns(cfg: DatabaseConfig, table: String) -> Result<Vec<Colu
     run_db(move || drivers::list_columns_sync(&cfg, &table)).await
 }
 
+/// Check names, expressions and aliases via COM_STMT_PREPARE. Never execute the statement.
+#[tauri::command]
+pub async fn validate_mysql_sql(cfg: DatabaseConfig, sql: String) -> Result<(), String> {
+    use mysql::prelude::Queryable;
+    run_db(move || {
+        let engine = super::connection::engine_key(&cfg);
+        if !matches!(engine.as_str(), "mysql" | "mariadb") {
+            return Err("仅支持 MySQL 和 MariaDB".into());
+        }
+        let mut conn = super::connection::get_pool(&cfg)?
+            .get_conn()
+            .map_err(|e| format!("连接数据库失败: {e}"))?;
+        let stmt = conn.prep(sql.as_str()).map_err(|e| format!("SQL 预检查失败: {e}"))?;
+        conn.close(stmt).map_err(|e| e.to_string())
+    }).await
+}
+
 #[tauri::command]
 pub async fn execute_sql(
     cfg: DatabaseConfig,

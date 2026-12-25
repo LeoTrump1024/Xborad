@@ -84,7 +84,7 @@ import AiModelPicker from '@/components/AiModelPicker.vue'
 const props = defineProps<{
   drawerPage?: string
   expanded?: boolean
-  prepareContext?: (question: string) => Promise<string>
+  prepareContext?: (question: string) => Promise<import('@/utils/nlSchema').PreparedContext>
   context: string
   connected: boolean
   requireSession?: boolean
@@ -763,7 +763,8 @@ async function send() {
 
   if (!isActive(token)) return
   try {
-    const context = await props.prepareContext?.(text)
+    const prepared = await props.prepareContext?.(text)
+    const context = typeof prepared === 'object' ? prepared.text : prepared
     if (!isActive(token)) return
     if (requestTarget !== aiTargetKey()) throw new Error('连接或数据库已切换，请重新提问')
     const payload: AiChatMessage[] = [
@@ -771,8 +772,9 @@ async function send() {
       ...history,
       { role: 'user', content: text },
     ]
-    const reply = fillServerHost(await api.aiChat(payload, undefined, loadEffort() === 'default' ? null : loadEffort()) || '（空响应）')
+    const rawReply = fillServerHost(await api.aiChat(payload, undefined, loadEffort() === 'default' ? null : loadEffort()) || '（空响应）')
     if (!isActive(token)) return
+    const reply = typeof prepared === 'object' ? prepared.expand(rawReply) : rawReply
     current.value.messages.push({ id: ++seq, role: 'assistant', content: reply })
     if (requestTarget !== aiTargetKey()) {
       message.info('连接或数据库已切换，已跳过 AI 执行')
